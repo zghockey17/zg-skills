@@ -39,6 +39,8 @@ npx skills@latest add zghockey17/zg-skills -g
 
 In Claude Code the skills are namespaced by the plugin: `/zg:deslop`, `/zg:taste`, and so on. Inside a session, `/plugin install zg --marketplace zghockey17/zg-skills` does the same as the first command. To install a single skill with `npx skills`, add `-s <skill>`.
 
+`teach-diff` is now `teach-technical-concept` (plugin version 2.0.0). If you installed it with `npx skills`, run `npx skills@latest remove teach-diff -g` and add the new one.
+
 Not sure which to try? Paste this into your agent:
 
 ```
