@@ -10,7 +10,7 @@ Each skill lives under `skills/<name>/` with its own `SKILL.md` and README. One 
 | Skill | What it does |
 | --- | --- |
 | [deslop](skills/deslop/) | Delete-first review of a diff. Cuts the structure the request did not need before anyone reviews it. |
-| [teach-diff](skills/teach-diff/) | Turns a pull request or diff into an interactive HTML lesson, with quizzes and an honest defense of how it was tested. |
+| [teach-technical-concept](skills/teach-technical-concept/) | Turns a PR, diff, eval, or agent build into a visual HTML lesson: bottom line first, a glossary, real examples, and an honest proof of how it was tested. |
 | [pr-explainer](skills/pr-explainer/) | Writes the PR description in plain English: what it is, the problem, the fix, where to look, and the real evidence it works. |
 | [feedback](skills/feedback/) | Click-to-annotate any HTML page, export the notes as a prompt, and have your agent apply each one. |
 | [connector-eval-env](skills/connector-eval-env/) | A local eval environment for AI integrations: a live monitor of every model call, failure scenarios, rule checks, and snapshots. |
@@ -38,6 +38,8 @@ npx skills@latest add zghockey17/zg-skills -g
 ```
 
 In Claude Code the skills are namespaced by the plugin: `/zg:deslop`, `/zg:taste`, and so on. Inside a session, `/plugin install zg --marketplace zghockey17/zg-skills` does the same as the first command. To install a single skill with `npx skills`, add `-s <skill>`.
+
+`teach-diff` is now `teach-technical-concept` (plugin version 2.0.0). If you installed it with `npx skills`, run `npx skills@latest remove teach-diff -g` and add the new one.
 
 Not sure which to try? Paste this into your agent:
 
