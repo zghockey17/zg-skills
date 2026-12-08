@@ -12,8 +12,8 @@
       "name": "zg",
       "source": "./",
       "strict": false,
-      "version": "1.1.0",
-      "description": "Zave Greene's everyday skills: deslop, teach-diff, pr-explainer, feedback, edge-case, taste, and connector-eval-env.",
+      "version": "1.2.0",
+      "description": "Zave Greene's everyday skills: deslop, teach-technical-concept, pr-explainer, feedback, edge-case, taste, and connector-eval-env.",
       "author": {
         "name": "Zave Greene",
         "url": "https://github.com/zghockey17"
@@ -23,7 +23,7 @@
       "category": "development",
       "skills": [
         "./skills/deslop",
-        "./skills/teach-diff",
+        "./skills/teach-technical-concept",
         "./skills/pr-explainer",
         "./skills/feedback",
         "./skills/edge-case",

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LESSON TITLE</title>
+<!--
+  teach-technical-concept lesson template. Copy this file, keep the <style> and <script>
+  blocks, and replace the contents of the main and aside elements with the lesson.
+  Each component below is one example; duplicate the ones you need and delete the rest.
+  Terms: <b class="term" tabindex="0" data-def="One plain clause.">word</b> shows a tooltip on hover and focus.
+    List the same word and clause in the aside; it is the glossary rail on wide screens.
+  Diagrams: add class="sketch" to an <svg class="diagram"> for a hand-drawn wobble on its lines.
+  Code panes: one <span class="ln"> per source line, each followed by a newline; escape < > & in code.
+    Add class="wrap" to a <pre> holding prose-like lines (Markdown, long config) so they wrap.
+  Palette: change the tokens in :root only. Pick fresh accents per lesson; keep before and after fixed.
+  No external fonts, scripts, or stylesheets: the file must render offline from file://.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7; --panel: #ffffff; --ink: #1d1d1f; --muted: #5d6066; --rule: #e4e2dc;
+  --accent: #2f5bd3; --accent-soft: #e9eefb;
+  --before: #b42318; --before-soft: #fdecea; --after: #127a3e; --after-soft: #e7f5ec;
+  --warn: #8a5a00; --warn-soft: #fdf4e0;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+
+/* Layout: the lesson column, plus the glossary rail on the right when the screen is wide.
+   On narrow screens the rail flows in place after the header as "Terms to know". */
+.page { max-width: 820px; margin: 0 auto; padding: 48px 20px 96px; display: grid; grid-template-columns: minmax(0, 1fr); }
+.page > header { grid-row: 1; }
+.page > aside { grid-row: 2; }
+.page > main { grid-row: 3; min-width: 0; }
+@media (min-width: 1180px) {
+  .page { max-width: 1140px; grid-template-columns: minmax(0, 820px) 260px; column-gap: 48px; }
+  .page > header { grid-column: 1; }
+  .page > main { grid-column: 1; grid-row: 2; }
+  .page > aside { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+}
+
+.prose { max-width: 68ch; }
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; }
+h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin: 64px 0 12px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 18px; margin: 32px 0 8px; }
+p { margin: 0 0 16px; }
+.eyebrow { font: 600 12px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.bluf { font-size: 20px; line-height: 1.5; max-width: 62ch; }
+code { font: 0.88em var(--mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 24px 0 0; font-size: 15px; }
+nav.toc a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+
+/* Stat chips: numbers, not adjectives */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.chips li { background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.chips b { font-weight: 650; }
+.add { color: var(--after); } .del { color: var(--before); }
+
+/* Terms: bold at first use, with a tooltip on hover and keyboard focus */
+.term { font-weight: 650; position: relative; border-bottom: 1.5px dotted var(--accent); cursor: help; }
+.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.term::after { content: attr(data-def); position: absolute; left: 0; top: calc(100% + 6px); z-index: 5; width: max-content; max-width: min(320px, 80vw);
+  font: 400 14.5px/1.45 var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); display: none; pointer-events: none; }
+.term:hover::after, .term:focus::after { display: block; }
+/* On a phone a tooltip near the right edge would push the page sideways, so it docks to the bottom instead */
+@media (max-width: 720px) { .term::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; max-width: none; } }
+
+/* Glossary rail: the word bank the reader can scan any time */
+.glossary { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; margin: 32px 0 0; }
+.glossary h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; padding: 0; border: 0; }
+.glossary dl { margin: 0; }
+.glossary dt { font-weight: 650; font-size: 15px; margin-top: 10px; }
+.glossary dt:first-child { margin-top: 0; }
+.glossary dd { margin: 2px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+@media (min-width: 1180px) { .glossary { margin: 0; } }
+
+/* Figures: inline SVG diagrams draw from these classes so the palette flows through them */
+figure { margin: 24px 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; }
+figcaption { font-size: 14.5px; color: var(--muted); margin-top: 12px; }
+svg.diagram { width: 100%; height: auto; display: block; font-family: var(--sans); }
+svg.diagram .box { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+svg.diagram .box-before { fill: var(--before-soft); stroke: var(--before); stroke-width: 1.5; }
+svg.diagram .box-after { fill: var(--after-soft); stroke: var(--after); stroke-width: 1.5; }
+svg.diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+svg.diagram .label { fill: var(--ink); font-size: 14px; }
+svg.diagram .small { fill: var(--muted); font-size: 12px; }
+.arrowhead { fill: var(--muted); }
+/* Hand-drawn feel: the #sketch filter (defined once in the body) wobbles shapes and lines, never text.
+   Its region is in user space because a straight line has a zero-height box, which would clip it away. */
+svg.diagram.sketch rect, svg.diagram.sketch line, svg.diagram.sketch path, svg.diagram.sketch circle { filter: url(#sketch); }
+
+/* Before / after code panes: real lines from the source, - and + gutters */
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+@media (max-width: 720px) { .panes { grid-template-columns: 1fr; } }
+.pane { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--panel); min-width: 0; }
+.pane header { font: 600 12.5px/1 var(--sans); padding: 8px 12px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 8px; }
+.pane.before header { color: var(--before); background: var(--before-soft); }
+.pane.after header { color: var(--after); background: var(--after-soft); }
+.pane header span { color: var(--muted); font-weight: 400; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+pre { margin: 0; padding: 12px 0; font: 13.5px/1.55 var(--mono); white-space: pre; overflow-x: auto; tab-size: 4; }
+pre .ln { display: inline-block; min-width: 100%; padding: 0 12px 0 28px; position: relative; }
+pre .ln::before { position: absolute; left: 10px; color: var(--muted); }
+pre .ln.del { background: var(--before-soft); } pre .ln.del::before { content: "-"; color: var(--before); }
+pre .ln.add { background: var(--after-soft); } pre .ln.add::before { content: "+"; color: var(--after); }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.block { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; margin: 16px 0; }
+
+/* Comparison table: before column one hue, after column another */
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.before { background: var(--before-soft); } td.after { background: var(--after-soft); }
+.table-wrap { overflow-x: auto; }
+
+/* Check question: multiple choice, feedback on click, an explanation for every option */
+.check { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin: 28px 0; }
+.check .q-kind { font: 600 12px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.check .q { font-weight: 600; margin-bottom: 12px; }
+.check .opts { display: grid; gap: 8px; }
+.check button { font: inherit; font-size: 15.5px; text-align: left; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+.check button:hover { border-color: var(--accent); }
+.check button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check button.right { border-color: var(--after); background: var(--after-soft); }
+.check button.wrong { border-color: var(--before); background: var(--before-soft); }
+.check .why { display: none; margin-top: 12px; font-size: 15px; padding: 12px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--rule); }
+.check .why.show { display: block; }
+
+/* Proof: evidence levels keep a live sample from reading as a proof */
+.level { display: inline-block; font: 600 11.5px/1 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+.level.deterministic { color: var(--after); background: var(--after-soft); }
+.level.sample { color: var(--accent); background: var(--accent-soft); }
+.level.critique { color: var(--warn); background: var(--warn-soft); }
+.level.judgment { color: var(--before); background: var(--before-soft); }
+@media (max-width: 720px) { .level { white-space: normal; } th, td { padding: 8px; font-size: 14px; } td code { overflow-wrap: anywhere; } }
+.assume { border: 1px dashed var(--muted); border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: 15.5px; }
+.assume b { display: block; font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.untested { border-left: 3px solid var(--before); padding: 8px 14px; margin: 16px 0; background: var(--before-soft); border-radius: 0 6px 6px 0; }
+
+details { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--panel); }
+details summary { cursor: pointer; font-weight: 600; }
+.recap { font-size: 18px; border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="sketch" filterUnits="userSpaceOnUse" x="-100" y="-100" width="4000" height="4000"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+<div class="page">
+
+<header>
+  <div class="eyebrow">PR #000 &middot; repo-name</div>
+  <h1>LESSON TITLE</h1>
+  <p class="bluf">Bottom line: what changed, why it matters, and whether it is safe to ship, in two or three sentences.</p>
+  <ul class="chips">
+    <li><b>3</b> files</li>
+    <li><b class="add">+42</b> / <b class="del">-17</b></li>
+    <li><b>2</b> commits</li>
+    <li><b>5</b> tests</li>
+  </ul>
+  <nav class="toc"><a href="#terms">Terms to know</a><a href="#problem">The problem</a><a href="#idea-1">Idea 1</a><a href="#proof">The proof</a></nav>
+</header>
+
+<aside class="glossary" id="terms" aria-label="Terms to know">
+  <h2>Terms to know</h2>
+  <dl>
+    <dt>Validator</dt><dd>The step that checks input before it is stored.</dd>
+    <dt>Idempotent</dt><dd>Safe to run twice: the second run changes nothing.</dd>
+  </dl>
+</aside>
+
+<main>
+
+<section id="problem">
+  <h2>The problem</h2>
+  <div class="prose">
+    <p>What was broken or missing. The <b class="term" tabindex="0" data-def="The step that checks input before it is stored.">validator</b> is where this change lands.</p>
+  </div>
+  <figure>
+    <svg class="diagram sketch" viewBox="0 0 760 120" role="img" aria-label="Request flows from client to validator to store">
+      <rect class="box" x="10" y="30" width="180" height="60" rx="8"/>
+      <text class="label" x="100" y="65" text-anchor="middle">client</text>
+      <line class="edge" x1="190" y1="60" x2="285" y2="60" marker-end="url(#arrow)"/>
+      <rect class="box-before" x="290" y="30" width="180" height="60" rx="8"/>
+      <text class="label" x="380" y="65" text-anchor="middle">validator</text>
+      <line class="edge" x1="470" y1="60" x2="565" y2="60" marker-end="url(#arrow)"/>
+      <rect class="box" x="570" y="30" width="180" height="60" rx="8"/>
+      <text class="label" x="660" y="65" text-anchor="middle">store</text>
+      <text class="small" x="380" y="110" text-anchor="middle">the step this change touches</text>
+    </svg>
+    <figcaption>Caption: what to notice in the picture, in one or two sentences.</figcaption>
+  </figure>
+</section>
+
+<section id="idea-1">
+  <h2>Idea 1: name the idea</h2>
+  <div class="prose"><p>Walk the real example through the code in plain English.</p></div>
+  <div class="panes">
+    <div class="pane before"><header>Before <span>path/to/file.ext:12</span></header>
+<pre><span class="ln">unchanged context line</span>
+<span class="ln del">removed line, quoted exactly</span></pre></div>
+    <div class="pane after"><header>After <span>path/to/file.ext:12</span></header>
+<pre><span class="ln">unchanged context line</span>
+<span class="ln add">added line, quoted exactly</span></pre></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Input</th><th>Before</th><th>After</th></tr>
+    <tr><td><code>real input</code></td><td class="before">old result</td><td class="after">new result</td></tr>
+  </table></div>
+
+  <div class="check">
+    <div class="q-kind">Predict the output</div>
+    <div class="q">Question about a real input from the work?</div>
+    <div class="opts">
+      <button type="button" data-correct="false" data-why="Why this tempts, and why it is wrong.">Option A</button>
+      <button type="button" data-correct="true" data-why="Why this is right, pointing at the line that makes it so.">Option B</button>
+      <button type="button" data-correct="false" data-why="Why this tempts, and why it is wrong.">Option C</button>
+    </div>
+    <div class="why" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="proof">
+  <h2>The proof</h2>
+  <div class="prose"><p>How it was tested, and why that method fits this change.</p></div>
+  <div class="table-wrap"><table>
+    <tr><th>Risk</th><th>Mitigant</th><th>Where it lives</th><th>Evidence</th></tr>
+    <tr><td>What could go wrong</td><td>What stops it</td><td><code>tests/test_x.py::test_y</code></td><td><span class="level deterministic">Deterministic proof</span></td></tr>
+    <tr><td>Another risk</td><td>Manual run</td><td>PR body, "Verified" line</td><td><span class="level sample">Live sample</span></td></tr>
+    <tr><td>Another risk</td><td>Reviewer read</td><td>Review thread</td><td><span class="level critique">Adversarial critique</span></td></tr>
+    <tr><td>Another risk</td><td>None found</td><td>No artifact</td><td><span class="level judgment">Residual judgment</span></td></tr>
+  </table></div>
+  <div class="assume"><b>Assumption</b>A condition the change relies on but does not check.</div>
+  <h3>Deferred</h3>
+  <ul><li>What was consciously not shipped, with its source (commit or PR body).</li></ul>
+  <div class="untested"><b>Not tested:</b> the specific paths no evidence covers.</div>
+</section>
+
+<p class="recap">The thesis in two sentences. The one thing to watch after this ships.</p>
+
+</main>
+</div>
+<script>
+// Check questions: click an option, mark it right or wrong, show its explanation.
+// After a wrong pick the reader can try again; the right pick also marks itself.
+document.querySelectorAll('.check').forEach(function (check) {
+  var why = check.querySelector('.why');
+  check.querySelectorAll('button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var right = btn.dataset.correct === 'true';
+      btn.classList.add(right ? 'right' : 'wrong');
+      why.textContent = (right ? 'Correct. ' : 'Not quite. ') + btn.dataset.why;
+      why.classList.add('show');
+    });
+  });
+});
+</script>
+</body>
+</html>
